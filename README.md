@@ -4,7 +4,8 @@ Aplikasi web berbasis **Edge AI (TensorFlow.js + Service Worker)** yang berjalan
 
 ## 🔗 Tautan Proyek
 * **Live Web App (Offline / PWA):** https://github.io
-* **Kode Sumber (GitHub):** https://github.com
+* **Kode Sumber (GitHub):** https://github.com/IF111ID/makan-minum-sampai-bersih
+
 
 
 ## 🎯 Latar Belakang & Masalah Lokal
