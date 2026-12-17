@@ -6,6 +6,7 @@ Aplikasi web berbasis **Edge AI (TensorFlow.js + Service Worker)** yang berjalan
 * **Live Web App (Offline / PWA):** https://github.io
 * **Kode Sumber (GitHub):** https://github.com
 
+
 ## 🎯 Latar Belakang & Masalah Lokal
 Sampah sisa makanan di Indonesia menyebabkan kerugian ekonomi Rp 213–551 triliun per tahun. Kampanye konvensional sering gagal mengubah kebiasaan karena terasa menggurui dan merepotkan. Aplikasi ini membantu pengguna mengecek piring dan gelas setelah makan secara instan di perangkat masing-masing.
 
