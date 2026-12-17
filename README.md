@@ -3,7 +3,7 @@
 Aplikasi web berbasis **Edge AI (TensorFlow.js + Service Worker)** yang berjalan **100% offline** di browser HP untuk memverifikasi kebersihan piring dan gelas setelah makan tanpa perlu login (*zero-friction*), dilengkapi edukasi dampak pangan lokal (*Offline RAG*) dan pelacak rekor pribadi (*Streak*).
 
 ## 🔗 Tautan Proyek
-* **Live Web App (Offline / PWA):** https://github.io
+* **Live Web App (Offline / PWA):** https://if111id.github.io/makan-minum-sampai-bersih/
 * **Kode Sumber (GitHub):** https://github.com/IF111ID/makan-minum-sampai-bersih
 
 
