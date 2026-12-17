@@ -1,1 +1,1 @@
-{"tfjsVersion":"1.7.4","tmVersion":"2.4.19","packageVersion":"0.8.4-alpha2","packageName":"@teachablemachine/image","timeStamp":"2026-12-16T07:50:38.015Z","userMetadata":{},"modelName":"tm-my-image-model","labels":["Bersih","Masih Bersisa"],"imageSize":224}
+{"tfjsVersion":"1.7.4","tmVersion":"2.4.19","packageVersion":"0.8.4-alpha2","packageName":"@teachablemachine/image","timeStamp":"2026-12-17T03:29:15.794Z","userMetadata":{},"modelName":"tm-my-image-model","labels":["Makan Bersih","Makan Bersisa","Minum Bersih","Minum Bersisa"],"imageSize":224}
