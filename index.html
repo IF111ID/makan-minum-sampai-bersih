@@ -39,25 +39,34 @@
     let streak = parseInt(localStorage.getItem("streakBersih") || "0");
     document.getElementById("streak").innerText = streak;
 
-    const edukasiBersih = [
-      "Luar biasa! Sampah sisa makanan di Indonesia mencapai ratusan triliun rupiah per tahun. Kamu baru saja mencegah kerugian itu!",
-      "Hebat! Menghabiskan makanan berarti menghargai petani, peternak, dan energi yang dipakai untuk memproduksinya.",
-      "Mantap! Tidak ada sisa layak yang terbuang hari ini. Pertahankan kebiasaan #MakanMinumSampaiBersih!"
-    ];
-    const tipsSisa = [
-      "Masih terlihat ada sisa layak. Jika sudah kenyang, simpan di wadah tertutup untuk dimakan nanti atau hangatkan kembali.",
-      "Yuk habiskan sedikit lagi! Jika berlebih, sisa nasi/lauk bersih bisa diolah jadi nasi goreng atau campuran perkedel."
-    ];
+    const dbPesan = {
+      makanBersih: [
+        "Luar biasa! Piring bersih tanpa sisa layak. Sampah makanan di Indonesia mencapai Rp 213–551 triliun per tahun, dan kamu ikut menekannya!",
+        "Mantap! Tulang, duri, atau noda saus tipis wajar tersisa—yang terpenting tidak ada nasi atau lauk layak yang terbuang sia-sia."
+      ],
+      makanBersisa: [
+        "Masih terlihat ada sisa makanan layak di piring. Jika sudah kenyang, simpan di wadah tertutup untuk dimakan nanti atau hangatkan kembali!",
+        "Sayang sekali jika terbuang. Sisa nasi bersih bisa diolah jadi nasi goreng besok pagi, dan sisa lauk bisa disimpan di kulkas maksimal 24 jam."
+      ],
+      minumBersih: [
+        "Hebat! Gelas/cangkir bersih tuntas tanpa menyisakan minuman. Kebiasaan #MakanMinumSampaiBersih ini menjaga keberlanjutan air dan pangan!",
+        "Sempurna! Menghabiskan minuman hingga tuntas mencegah pemborosan air bersih dan bahan pangan."
+      ],
+      minumBersisa: [
+        "Masih terlihat ada sisa minuman di gelas. Yuk habiskan pelan-pelan, atau tutup gelas/botolmu untuk diminum kembali nanti!",
+        "Ambil atau tuang minuman secukupnya di sesi berikutnya ya agar tidak ada air atau minuman yang terbuang sia-sia."
+      ]
+    };
+
+    function pilihAcak(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
 
     async function mulai() {
       const info = document.getElementById("statusSistem");
       try {
-        if (typeof tmImage === "undefined") {
-          info.innerText = "❌ Error: File tm-image.min.js atau tf.min.js belum terbaca.";
-          return;
-        }
         model = await tmImage.load(URL_MODEL + "model.json", URL_MODEL + "metadata.json");
-        info.innerText = "✅ Otak AI Siap! Silakan pilih foto atau gunakan kamera.";
+        info.innerText = "✅ Otak AI 4-Kelas Siap! Silakan pilih foto atau gunakan kamera.";
       } catch (e) {
         info.innerText = "❌ Gagal memuat model: " + e.message;
       }
@@ -72,29 +81,34 @@
       const box = document.getElementById("hasilBox");
       box.style.display = "block";
       if (!model) {
-        box.innerHTML = "⚠️ Model AI belum siap. Cek tulisan status di atas.";
+        box.innerHTML = "⚠️ Model AI belum siap.";
         return;
       }
       box.innerHTML = "⏳ Sedang menganalisis foto...";
       const prediksi = await model.predict(elemenGambar);
       prediksi.sort((a, b) => b.probability - a.probability);
       const teratas = prediksi[0];
+      const kelas = teratas.className.toLowerCase();
+      const persen = (teratas.probability * 100).toFixed(0);
+      const isMinum = kelas.includes("minum");
 
-      if (teratas.className.toLowerCase().includes("bersih")) {
+      if (kelas.includes("bersih")) {
         streak++;
         localStorage.setItem("streakBersih", streak);
         document.getElementById("streak").innerText = streak;
-        const pesan = edukasiBersih[Math.floor(Math.random() * edukasiBersih.length)];
-        box.innerHTML = `<h3>✅ STATUS: BERSIH (${(teratas.probability*100).toFixed(0)}%)</h3><p>${pesan}</p>`;
+        const judul = isMinum ? "🥤 MINUM BERSIH" : "🍽️ MAKAN BERSIH";
+        const pesan = isMinum ? pilihAcak(dbPesan.minumBersih) : pilihAcak(dbPesan.makanBersih);
+        box.innerHTML = `<h3>✅ ${judul} (${persen}%)</h3><p>${pesan}</p>`;
       } else {
-        const saran = tipsSisa[Math.floor(Math.random() * tipsSisa.length)];
-        box.innerHTML = `<h3>⚠️ STATUS: MASIH BERSISA (${(teratas.probability*100).toFixed(0)}%)</h3><p>${saran}</p>`;
+        const judul = isMinum ? "🥤 MINUM MASIH BERSISA" : "🍽️ MAKAN MASIH BERSISA";
+        const saran = isMinum ? pilihAcak(dbPesan.minumBersisa) : pilihAcak(dbPesan.makanBersisa);
+        box.innerHTML = `<h3>⚠️ ${judul} (${persen}%)</h3><p>${saran}</p>`;
       }
     }
 
     async function periksaKamera() {
       const video = document.getElementById("kamera");
-      if (!video.videoWidth) return alert("Kamera tidak terdeteksi di laptop ini. Silakan pakai tombol biru di bawah.");
+      if (!video.videoWidth) return alert("Kamera tidak terdeteksi. Silakan pakai tombol biru di bawah.");
       const kanvas = document.getElementById("kanvas");
       kanvas.width = video.videoWidth;
       kanvas.height = video.videoHeight;
@@ -112,6 +126,9 @@
       document.getElementById("kamera").style.display = "none";
     }
 
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js");
+    }
     mulai();
   </script>
 </body>
